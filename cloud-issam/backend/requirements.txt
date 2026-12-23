@@ -1,0 +1,7 @@
+djangorestframework
+djangorestframework_simplejwt
+pymysql
+rest_framework_simplejwt
+django-cors-headers
+prometheus_client
+django-prometheus

@@ -1,0 +1,17 @@
+# Frontend
+frontend/node_modules/
+frontend/dist/
+deps/
+logs/
+database
+kubernetes-backup
+siem/deps-system
+siem/lib/__pycache__
+**/node_modules/
+**/deps/
+*.whl
+*.tar
+logs/
+**/node_modules/
+**/deps/
+*.whl

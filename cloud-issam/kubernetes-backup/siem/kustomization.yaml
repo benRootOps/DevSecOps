@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: cloud-issam
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+configMapGenerator:
+  - name: siem-config
+    files:
+      - configs/config_ssh.yaml
+      - configs/config_web.yaml
+
+resources:
+  - namespace.yml
+  - siem-ssh-daemonset.yaml
+  - siem-web-daemonset.yaml

@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: siem-ssh
+  namespace: cloud-issam
+spec:
+  selector:
+    matchLabels:
+      app: siem-ssh
+  template:
+    metadata:
+      labels:
+        app: siem-ssh
+    spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      securityContext:
+        fsGroup: 4
+      containers:
+        - name: siem-ssh
+          image: cloud-issam-siem-ssh:latest
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            privileged: true
+          command:
+            [
+              "python3",
+              "/app/bin/siem.py",
+              "--config",
+              "/app/etc/config_ssh.yaml",
+            ]
+          volumeMounts:
+            - name: ssh-logs
+              mountPath: /logs/auth
+              readOnly: true
+            - name: siem-config
+              mountPath: /app/etc/config_ssh.yaml
+              subPath: config_ssh.yaml
+              readOnly: true
+            - name: siem-data
+              mountPath: /app/var
+      volumes:
+        - name: ssh-logs
+          hostPath:
+            path: /var/log
+            type: Directory
+        - name: siem-config
+          configMap:
+            name: siem-config
+        - name: siem-data
+          hostPath:
+            path: /var/lib/siem-ssh
+            type: DirectoryOrCreate

@@ -1,0 +1,65 @@
+npm set registry http://localhost:4873
+https://registry.npmjs.org/
+
+npm install
+
+docker network connect cloud-issam_appnet mariadb_central
+DB_HOST: mariadb_central
+revenir normal
+npm set registry https://registry.npmjs.org/
+
+npm get registry
+
+npm install
+docker exec -it mariadb_central mariadb -u root -p
+
+
+sudo docker-compose down
+sudo docker-compose up -d --build
+sudo docker-compose ps
+
+sudo truncate -s 0 ./logs/openresty/access.log
+
+sudo iptables -L DOCKER-USER -n
+
+for i in {1..20}; do curl http://192.168.238.7:8080/api/login; done
+
+sudo iptables -F INPUT
+sudo systemctl restart docker
+
+docker stop verdaccio
+docker rm verdaccio
+docker run -d \
+  --name verdaccio \
+  -p 4873:4873 \
+  -v verdaccio_storage:/verdaccio/storage \
+  verdaccio/verdaccio
+
+
+
+sudo ctr -n k8s.io images tag docker.io/library/cloud-issam-frontend:latest cloud-issam-frontend:latest
+sudo ctr -n k8s.io images tag docker.io/library/cloud-issam-backend:latest cloud-issam-backend:latest
+sudo ctr -n k8s.io images tag docker.io/library/cloud-issam-siem-ssh:latest cloud-issam-siem-ssh:latest
+sudo ctr -n k8s.io images tag docker.io/library/cloud-issam-siem-web:latest cloud-issam-siem-web:latest
+
+
+reset propre 
+kubectl delete pod --all
+kubectl delete deployment --all
+kubectl delete daemonset --all
+kubectl delete service --all
+
+enlever ancienne images
+sudo k3s ctr images rm $(sudo k3s ctr images list -q)
+
+docker registry local test::::
+docker tag hello-world:latest localhost:5000/hello-world:latest
+docker push localhost:5000/hello-world:latest
+ verif:::
+ curl http://localhost:5000/v2/_catalog
+curl http://localhost:5000/v2/hello-world/tags/list
+
+docker run -d -p 5000:5000 --restart=always --name registry registry:2
+
+kubectl set env deployment/backend -n univora SESSION_DRIVER=array
+kubectl rollout restart deployment backend -n univora
